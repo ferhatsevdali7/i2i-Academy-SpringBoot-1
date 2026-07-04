@@ -1,0 +1,38 @@
+Topic: Spring Boot
+Document Name: SpringBoot
+Section 4: Solution
+
+--- 3.1.1. Theoretical Knowledge ---
+
+1. Spring Boot is an extension of the Spring framework that simplifies application setup and development by providing auto-configuration and embedded servers, eliminating the complex XML configurations of traditional Spring.
+2. In this context, "Opinionated Defaults" means Spring Boot pre-configures sensible, standard settings and dependencies automatically, allowing developers to start coding immediately without manual configuration.
+3. Meanwhile, the pom.xml (or build.gradle) file serves as the build configuration manifest, managing the project's dependencies, plugins, and build lifecycle settings.
+
+--- 3.1.2. Local Environment Setup & Deployment ---
+
+1. Project bootstrapped using Spring Initializr (Maven, Java 21, Spring Boot 3.5.16).
+2. Created a REST controller class (HelloController.java) containing endpoints:
+   - GET /: Returns "Welcome to i2i Academy"
+   - GET /hello: Returns "Hello World from i2i Academy!"
+3. Tested application locally via terminal command:
+   .\mvnw.cmd spring-boot:run
+4. Verified local access at http://localhost:8080/ and http://localhost:8080/hello.
+   - Command: curl.exe -s http://localhost:8080/hello
+   - Output: Hello World from i2i Academy!
+
+--- 3.1.3. Cloud Deployment ---
+
+1. Connected to Cloud VM (135.225.108.64) using SSH and the private key "i2i-key.pem".
+2. Installed JDK 21 on the VM:
+   sudo apt-get update && sudo apt-get install -y openjdk-21-jdk-headless
+3. Freed up port 8080 on the VM by stopping the conflicting containerization homework container:
+   sudo docker stop i2i_academy_web
+4. Transferred the locally compiled JAR package to the VM:
+   scp -i "i2i-key.pem" target/i2i-academy-springbootcamp-0.0.1-SNAPSHOT.jar azureuser@135.225.108.64:/home/azureuser/app.jar
+5. Started the application on the VM in the background:
+   nohup java -jar /home/azureuser/app.jar > /home/azureuser/app.log 2>&1 &
+6. Verified public access to the endpoints:
+   - URL: http://135.225.108.64:8080/
+     Output: "Welcome to i2i Academy"
+   - URL: http://135.225.108.64:8080/hello
+     Output: "Hello World from i2i Academy!"
